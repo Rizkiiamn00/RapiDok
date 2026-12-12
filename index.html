@@ -1,0 +1,456 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RapiDok — Jasa Rapikan & Format Dokumen Online</title>
+    <meta name="description" content="Dokumen berantakan? RapiDok bantu rapikan makalah, laporan, proposal, CV, hingga ketik ulang dari PDF atau foto. Cepat, rapi, dan harga transparan.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FAF9F6',
+                        sage: {
+                            50: '#F2F6F4',
+                            100: '#E1EAE5',
+                            500: '#4A7C6A',
+                            600: '#3B6556',
+                            700: '#2E4F43',
+                            800: '#233D34',
+                        },
+                        slateDark: '#1E293B',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi ringan untuk mockup dokumen Before-After */
+        .doc-shadow {
+            box-shadow: 0 10px 30px -10px rgba(30, 41, 59, 0.08), 0 4px 12px -4px rgba(30, 41, 59, 0.04);
+        }
+        /* Transisi tab interaktif */
+        .tab-active {
+            background-color: #3B6556;
+            color: #ffffff;
+            box-shadow: 0 2px 8px rgba(59, 101, 86, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-cream text-slateDark font-sans antialiased selection:bg-sage-100 selection:text-sage-800">
+
+    <!-- Navbar / Header -->
+    <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-stone-200/80">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Logo Teks -->
+            <a href="#" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 rounded-lg bg-sage-600 text-white flex items-center justify-center font-bold text-lg shadow-sm group-hover:bg-sage-700 transition">
+                    R
+                </div>
+                <span class="font-bold text-xl tracking-tight text-slateDark">Rapi<span class="text-sage-600">Dok</span></span>
+            </a>
+
+            <!-- Navigasi Desktop -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-stone-600">
+                <a href="#paket" class="hover:text-sage-600 transition">Paket</a>
+                <a href="#contoh" class="hover:text-sage-600 transition">Contoh Hasil</a>
+                <a href="#cara-order" class="hover:text-sage-600 transition">Cara Order</a>
+            </nav>
+
+            <!-- Tombol Kecil Pesan WA -->
+            <a href="#" data-wa-template="umum" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition shadow-sm active:scale-95">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Pesan WA</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="pt-12 pb-16 sm:pt-20 sm:pb-24 px-4 sm:px-6">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Tagline Kecil -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-50 border border-sage-100 text-sage-700 text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-sage-500 animate-pulse"></span>
+                    Jasa Rapikan &amp; Format Dokumen Online
+                </div>
+
+                <!-- Judul Utama -->
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-slateDark tracking-tight leading-tight mb-5">
+                    Dokumen Berantakan? <br class="hidden sm:inline">
+                    <span class="text-sage-600">RapiDok</span> Bantu Rapikan Cepat &amp; Siap Cetak.
+                </h1>
+
+                <!-- Subjudul -->
+                <p class="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto mb-8 sm:mb-10">
+                    Melayani makalah, laporan, proposal, CV, hingga ketik ulang dari PDF atau foto. Pengerjaan per file, harga transparan, dan dicek teliti sebelum dikirim.
+                </p>
+
+                <!-- Tombol CTA -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <a href="#" data-wa-template="umum" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-base shadow-md hover:shadow-lg transition active:scale-[0.98]">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        Konsultasi &amp; Kirim File via WA
+                    </a>
+                    <a href="#paket" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-xl bg-white hover:bg-stone-50 text-slateDark font-semibold text-base border border-stone-200 shadow-sm transition active:scale-[0.98]">
+                        Lihat Paket &amp; Harga
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daftar Paket & Harga -->
+        <section id="paket" class="py-16 px-4 sm:px-6 bg-white border-y border-stone-200/70">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slateDark mb-3">Daftar Paket &amp; Harga</h2>
+                    <p class="text-stone-600 text-sm sm:text-base">Pilih paket sesuai jenis dan jumlah halaman dokumen Anda. Harga transparan tanpa biaya tersembunyi.</p>
+                </div>
+
+                <!-- Grid 3 Kartu Paket -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                    
+                    <!-- Paket 1: Satuan / Ringan -->
+                    <div class="flex flex-col rounded-2xl border border-stone-200 bg-cream/60 p-6 sm:p-7 hover:border-sage-300 transition">
+                        <div class="mb-4">
+                            <h3 class="text-lg font-bold text-slateDark">Paket Satuan / Ringan</h3>
+                            <p class="text-xs text-stone-500 mt-1">Cocok untuk surat, CV, catatan (1–10 halaman)</p>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-xs font-medium text-stone-500 block">Mulai dari</span>
+                            <div class="text-2xl font-extrabold text-slateDark">Rp10.000–Rp15.000 <span class="text-sm font-medium text-stone-500">/ file</span></div>
+                        </div>
+                        <ul class="space-y-3 text-sm text-stone-600 mb-7 flex-1">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sage-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Rapikan jenis font &amp; ukuran seragam</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sage-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Atur spasi, margin &amp; perataan paragraf</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sage-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Penomoran poin &amp; halaman rapi</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 pt-2 border-t border-stone-200/80 text-slateDark font-medium">
+                                <svg class="w-5 h-5 text-stone-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Estimasi: 1x24 jam</span>
+                            </li>
+                        </ul>
+                        <a href="#" data-wa-template="ringan" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-sage-50 text-sage-700 border border-sage-200 font-semibold text-sm text-center transition active:scale-[0.98]">
+                            Pesan Paket Ringan
+                        </a>
+                    </div>
+
+                    <!-- Paket 2: Laporan / Makalah (Paling Diminati) -->
+                    <div class="relative flex flex-col rounded-2xl border-2 border-sage-600 bg-white p-6 sm:p-7 shadow-lg">
+                        <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-sage-600 text-white text-xs font-bold tracking-wide uppercase shadow-sm">
+                            Paling Diminati
+                        </div>
+                        <div class="mb-4 mt-1">
+                            <h3 class="text-lg font-bold text-slateDark">Paket Laporan / Makalah</h3>
+                            <p class="text-xs text-stone-500 mt-1">Cocok untuk tugas, proposal, laporan kerja (11–30 halaman)</p>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-xs font-medium text-stone-500 block">Mulai dari</span>
+                            <div class="text-2xl font-extrabold text-sage-700">Rp25.000–Rp40.000 <span class="text-sm font-medium text-stone-500">/ file</span></div>
+                        </div>
+                        <ul class="space-y-3 text-sm text-stone-600 mb-7 flex-1">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sage-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Format standar rapi &amp; konsisten</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sage-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Pengaturan heading &amp; <strong>daftar isi otomatis</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sage-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Perapian tabel &amp; penomoran halaman</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 pt-2 border-t border-stone-200/80 text-slateDark font-medium">
+                                <svg class="w-5 h-5 text-sage-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Estimasi: 1–2 hari</span>
+                            </li>
+                        </ul>
+                        <a href="#" data-wa-template="laporan" class="w-full py-3 px-4 rounded-xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm text-center shadow-sm transition active:scale-[0.98]">
+                            Pesan Paket Laporan
+                        </a>
+                    </div>
+
+                    <!-- Paket 3: Konversi + Rapikan -->
+                    <div class="flex flex-col rounded-2xl border border-stone-200 bg-cream/60 p-6 sm:p-7 hover:border-sage-300 transition">
+                        <div class="mb-4">
+                            <h3 class="text-lg font-bold text-slateDark">Konversi + Rapikan</h3>
+                            <p class="text-xs text-stone-500 mt-1">Ketik ulang PDF/foto teks ke Word/Google Docs</p>
+                        </div>
+                        <div class="mb-6">
+                            <span class="text-xs font-medium text-stone-500 block">Mulai dari</span>
+                            <div class="text-2xl font-extrabold text-slateDark">Rp3.000–Rp5.000 <span class="text-sm font-medium text-stone-500">/ hal.</span></div>
+                        </div>
+                        <ul class="space-y-3 text-sm text-stone-600 mb-7 flex-1">
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sage-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Ekstrak &amp; ketik ulang dari PDF atau foto</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sage-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Hasil dalam format Word / Google Docs</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-sage-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                <span>Rapikan tata letak siap cetak</span>
+                            </li>
+                            <li class="flex items-start gap-2.5 pt-2 border-t border-stone-200/80 text-slateDark font-medium">
+                                <svg class="w-5 h-5 text-stone-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                <span>Estimasi: Sesuai jumlah halaman</span>
+                            </li>
+                        </ul>
+                        <a href="#" data-wa-template="konversi" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-sage-50 text-sage-700 border border-sage-200 font-semibold text-sm text-center transition active:scale-[0.98]">
+                            Pesan Konversi
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Catatan Kecil di Bawah Paket -->
+                <p class="mt-8 text-center text-xs sm:text-sm text-stone-500 max-w-2xl mx-auto">
+                    *Estimasi pengerjaan disesuaikan dengan antrean &amp; tingkat kerumitan file. Pembayaran manual transfer / e-wallet via chat WhatsApp.
+                </p>
+            </div>
+        </section>
+
+        <!-- Bagian Contoh Hasil (Before - After) -->
+        <section id="contoh" class="py-16 px-4 sm:px-6">
+            <div class="max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slateDark mb-3">Contoh Hasil Perapian</h2>
+                    <p class="text-stone-600 text-sm sm:text-base">Bandingkan tampilan dokumen sebelum dan sesudah dirapikan oleh RapiDok.</p>
+                </div>
+
+                <!-- Tab Switcher Khusus Mobile -->
+                <div class="flex md:hidden justify-center mb-6">
+                    <div class="inline-flex p-1 rounded-xl bg-stone-200/70">
+                        <button type="button" id="btn-before" onclick="switchPreview('before')" class="px-5 py-2 rounded-lg text-sm font-semibold transition tab-active">
+                            Sebelum
+                        </button>
+                        <button type="button" id="btn-after" onclick="switchPreview('after')" class="px-5 py-2 rounded-lg text-sm font-semibold text-stone-600 transition">
+                            Sesudah
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mockup Berdampingan (Desktop) / Tab (Mobile) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    
+                    <!-- Mockup SEBELUM -->
+                    <div id="card-before" class="rounded-2xl border border-stone-200 bg-white overflow-hidden doc-shadow">
+                        <div class="px-4 py-3 bg-stone-100 border-b border-stone-200 flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-200">
+                                ✕ Sebelum Dirapikan
+                            </span>
+                            <span class="text-[11px] text-stone-500">Font acak &amp; spasi tidak rata</span>
+                        </div>
+                        <div class="p-5 sm:p-7 bg-white min-h-[270px] text-stone-700 leading-tight overflow-hidden">
+                            <p class="text-[13px] font-serif underline mb-1">laporan kegiatan bulanan</p>
+                            <p class="text-[11px] font-mono mb-3 ml-6 text-stone-500">disusun oleh : tim admin</p>
+                            <p class="text-[12px] font-sans mb-2 tracking-wide">1.pendahuluan   kegiatan ini dilaksanakan pada bulan lalu untuk mengevaluasi hasil kerja mingguan dan menyusun rencana berikutnya.</p>
+                            <p class="text-[11px] font-serif text-left pl-4 pr-1 mb-2 leading-none">
+                                -evaluasi anggaran operasional<br>
+                                   *rekap data penjualan<br>
+                                - rencana pengadaan bulan depan
+                            </p>
+                            <p class="text-[12px] font-mono mt-4 ml-2 text-stone-600">
+                                tabel ringkasan: no | nama | status<br>
+                                1 | laporan a | selesai<br>
+                                2 | proposal b | revisi
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mockup SESUDAH -->
+                    <div id="card-after" class="hidden md:block rounded-2xl border border-sage-200 bg-white overflow-hidden doc-shadow">
+                        <div class="px-4 py-3 bg-sage-50 border-b border-sage-100 flex items-center justify-between">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sage-700 bg-white px-2.5 py-1 rounded-md border border-sage-200">
+                                ✓ Sesudah Dirapikan
+                            </span>
+                            <span class="text-[11px] text-sage-700 font-medium">Siap cetak &amp; terstruktur</span>
+                        </div>
+                        <div class="p-6 sm:p-8 bg-white min-h-[270px] text-slateDark">
+                            <div class="border-b-2 border-sage-600 pb-2 mb-4">
+                                <h4 class="text-sm sm:text-base font-bold uppercase tracking-wide text-slateDark">Laporan Kegiatan Bulanan</h4>
+                                <p class="text-[11px] text-stone-500 mt-0.5">Disusun oleh: Tim Admin • Dokumen Resmi</p>
+                            </div>
+                            <h5 class="text-xs font-bold text-sage-700 mb-1.5">1. Pendahuluan</h5>
+                            <p class="text-[12px] text-stone-600 leading-relaxed text-justify mb-3">
+                                Kegiatan ini dilaksanakan pada bulan lalu untuk mengevaluasi hasil kerja mingguan serta menyusun rencana operasional periode berikutnya.
+                            </p>
+                            <ul class="text-[11.5px] text-stone-700 space-y-1 mb-4 pl-4 list-disc">
+                                <li>Evaluasi anggaran operasional</li>
+                                <li>Rekap data penjualan bulanan</li>
+                                <li>Rencana pengadaan bulan depan</li>
+                            </ul>
+                            <table class="w-full text-[11px] border border-stone-200 rounded overflow-hidden">
+                                <thead class="bg-sage-50 text-sage-800">
+                                    <tr>
+                                        <th class="py-1.5 px-2 text-left border-b border-stone-200">No</th>
+                                        <th class="py-1.5 px-2 text-left border-b border-stone-200">Nama Dokumen</th>
+                                        <th class="py-1.5 px-2 text-left border-b border-stone-200">Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="text-stone-600">
+                                    <tr class="border-b border-stone-100">
+                                        <td class="py-1.5 px-2">1</td>
+                                        <td class="py-1.5 px-2">Laporan A</td>
+                                        <td class="py-1.5 px-2 text-sage-700 font-medium">Selesai</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-1.5 px-2">2</td>
+                                        <td class="py-1.5 px-2">Proposal B</td>
+                                        <td class="py-1.5 px-2 text-amber-600 font-medium">Revisi</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Cara Order & Ketentuan Singkat -->
+        <section id="cara-order" class="py-16 px-4 sm:px-6 bg-white border-t border-stone-200/70">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center max-w-xl mx-auto mb-12">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-slateDark mb-3">Cara Order &amp; Ketentuan</h2>
+                    <p class="text-stone-600 text-sm sm:text-base">Proses simpel langsung lewat WhatsApp tanpa perlu membuat akun.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Langkah 1 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-cream/70 border border-stone-200/80">
+                        <div class="w-9 h-9 rounded-full bg-sage-600 text-white font-bold flex items-center justify-center shrink-0">1</div>
+                        <div>
+                            <h3 class="font-bold text-slateDark mb-1">Kirim File atau Foto</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">Kirim file atau foto dokumen yang ingin dirapikan lewat WhatsApp beserta keterangan singkat.</p>
+                        </div>
+                    </div>
+                    <!-- Langkah 2 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-cream/70 border border-stone-200/80">
+                        <div class="w-9 h-9 rounded-full bg-sage-600 text-white font-bold flex items-center justify-center shrink-0">2</div>
+                        <div>
+                            <h3 class="font-bold text-slateDark mb-1">Konfirmasi Harga &amp; Waktu</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">Kami cek file Anda lalu mengonfirmasi total biaya dan estimasi waktu selesai sesuai antrean.</p>
+                        </div>
+                    </div>
+                    <!-- Langkah 3 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-cream/70 border border-stone-200/80">
+                        <div class="w-9 h-9 rounded-full bg-sage-600 text-white font-bold flex items-center justify-center shrink-0">3</div>
+                        <div>
+                            <h3 class="font-bold text-slateDark mb-1">Pembayaran Manual</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">Lakukan pembayaran (DP 50% atau lunas) via transfer bank atau e-wallet sesuai instruksi di chat.</p>
+                        </div>
+                    </div>
+                    <!-- Langkah 4 -->
+                    <div class="flex items-start gap-4 p-5 rounded-2xl bg-cream/70 border border-stone-200/80">
+                        <div class="w-9 h-9 rounded-full bg-sage-600 text-white font-bold flex items-center justify-center shrink-0">4</div>
+                        <div>
+                            <h3 class="font-bold text-slateDark mb-1">Kirim Hasil &amp; Revisi</h3>
+                            <p class="text-sm text-stone-600 leading-relaxed">Dokumen dikerjakan, dikirim hasil akhir, dan gratis revisi ringan maksimal 2x.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-10 px-4 sm:px-6 bg-slateDark text-stone-300 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="font-bold text-xl text-white tracking-tight mb-2">Rapi<span class="text-sage-500">Dok</span></div>
+            <p class="text-xs sm:text-sm text-stone-400 mb-4">Jasa Rapikan &amp; Format Dokumen Online — Pengerjaan per File, Cepat &amp; Teliti.</p>
+            <div class="inline-block px-3.5 py-2 rounded-lg bg-slate-800/80 border border-slate-700 text-[11px] sm:text-xs text-stone-400 mb-5">
+                Catatan: Nomor WhatsApp saat ini adalah placeholder (<span class="text-stone-200 font-mono">0812-3456-7890</span>) dan dapat diganti langsung pada variabel <code class="text-sage-300">WA_NUMBER</code> di dalam kode.
+            </div>
+            <p class="text-xs text-stone-500">&copy; <span id="year"></span> RapiDok. Hak cipta dilindungi.</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="#" data-wa-template="umum" aria-label="Chat WhatsApp RapiDok" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white shadow-xl flex items-center justify-center transition transform hover:scale-105 active:scale-95">
+        <svg class="w-7 h-7 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+    </a>
+
+    <!-- JavaScript Murni: Pusat Pengaturan Nomor WA & Tab Interaktif -->
+    <script>
+        // ============================================================
+        // GANTI NOMOR WHATSAPP DI SINI (gunakan kode negara 62 tanpa +)
+        // ============================================================
+        const WA_NUMBER = '6281234567890';
+
+        // Template pesan WhatsApp otomatis
+        const waMessages = {
+            umum: 'Halo RapiDok, saya mau konsultasi dan kirim file dokumen untuk dirapikan.',
+            ringan: 'Halo RapiDok, saya mau order:\n- Paket: Satuan / Ringan\n- Jumlah halaman: ...\n- Target selesai: ...',
+            laporan: 'Halo RapiDok, saya mau order:\n- Paket: Laporan / Makalah\n- Jumlah halaman: ...\n- Target selesai: ...',
+            konversi: 'Halo RapiDok, saya mau order:\n- Paket: Konversi + Rapikan\n- Jumlah halaman: ...\n- Target selesai: ...'
+        };
+
+        // Pasang link WA ke semua tombol yang memiliki atribut data-wa-template
+        document.querySelectorAll('[data-wa-template]').forEach(el => {
+            const key = el.getAttribute('data-wa-template');
+            const text = waMessages[key] || waMessages.umum;
+            el.setAttribute('href', `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`);
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener noreferrer');
+        });
+
+        // Switcher tab Before - After khusus tampilan mobile
+        function switchPreview(mode) {
+            const cardBefore = document.getElementById('card-before');
+            const cardAfter = document.getElementById('card-after');
+            const btnBefore = document.getElementById('btn-before');
+            const btnAfter = document.getElementById('btn-after');
+
+            if (mode === 'before') {
+                cardBefore.classList.remove('hidden');
+                cardAfter.classList.add('hidden');
+                btnBefore.classList.add('tab-active');
+                btnBefore.classList.remove('text-stone-600');
+                btnAfter.classList.remove('tab-active');
+                btnAfter.classList.add('text-stone-600');
+            } else {
+                cardBefore.classList.add('hidden');
+                cardAfter.classList.remove('hidden');
+                btnAfter.classList.add('tab-active');
+                btnAfter.classList.remove('text-stone-600');
+                btnBefore.classList.remove('tab-active');
+                btnBefore.classList.add('text-stone-600');
+            }
+        }
+
+        // Tahun otomatis di footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
+```
